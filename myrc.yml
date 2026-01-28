@@ -1,0 +1,20 @@
+## Replication Controller file -> it doesn't support conditions
+apiVersion: v1
+kind: ReplicationController
+metadata:
+  name: myrc
+spec:
+  replicas: 3  # it orders how many pod that i want to create
+  selector:    # it helps to adopt the pod on the basis of labels
+    app: myapp
+  template:    # it helps to create the pod on the basis of configuration of metadata
+    metadata:
+      name: myapp
+      labels:
+        app: myapp
+    spec:
+      containers:
+        - name: mycontainer
+          image: nginx
+          ports:
+            - containerPort: 80
